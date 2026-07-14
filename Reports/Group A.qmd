@@ -8,3 +8,35 @@ execute:
 ---
 
 # Einleitung
+Wir laden zunächst den Datensatz und betrachten mit `head()` die ersten
+Beobachtungen, um einen Eindruck von der Struktur der Daten zu erhalten.
+
+data(iris)
+head(iris)
+
+Anschließend verwenden wir `summary()`, um deskriptive Statistiken für alle 
+Variablen zu berechnen. Dabei werden unter anderem Minimum, Maximum, 
+Median, Mittelwert, Quartile sowie die Häufigkeiten der einzelnen Arten ausgegeben.
+
+summary(iris)
+
+# Visualisierung und Interpretation
+
+Um den Zusammenhang zwischen der Länge der Kelchblätter (`Sepal.Length`) und der
+Länge der Blütenblätter (`Petal.Length`) zu untersuchen, erstellen wir ein 
+Streudiagramm.
+
+
+plot(x = iris$Sepal.Length, y = iris$Petal.Length, pch = 19,
+  xlab = "Sepal.Length", ylab = "Petal.Length"
+)
+
+Jeder Punkt repräsentiert eine einzelne Pflanze. Die Position eines Punktes 
+ergibt sich aus der gemessenen Kelchblattlänge auf der x-Achse und der 
+Blütenblattlänge auf der y-Achse. 
+
+Bereits anhand der Darstellung lässt sich ein positiver Zusammenhang zwischen 
+beiden Merkmalen vermuten: Pflanzen mit längeren Kelchblättern besitzen 
+tendenziell auch längere Blütenblätter. Gleichzeitig fällt auf, dass 
+sich eine Gruppe von Pflanzen mit deutlich kürzeren Blütenblättern 
+klar von den übrigen Beobachtungen abhebt.

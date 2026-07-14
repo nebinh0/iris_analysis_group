@@ -39,6 +39,35 @@ ul.task-list li input[type="checkbox"] {
 <link href="Group A_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="Group A_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -75,6 +104,17 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="einleitung" class="level1">
 <h1>Einleitung</h1>
+<p>Wir laden zunächst den Datensatz und betrachten mit <code>head()</code> die ersten Beobachtungen, um einen Eindruck von der Struktur der Daten zu erhalten.</p>
+<p>data(iris) head(iris)</p>
+<p>Anschließend verwenden wir <code>summary()</code>, um deskriptive Statistiken für alle Variablen zu berechnen. Dabei werden unter anderem Minimum, Maximum, Median, Mittelwert, Quartile sowie die Häufigkeiten der einzelnen Arten ausgegeben.</p>
+<p>summary(iris)</p>
+</section>
+<section id="visualisierung-und-interpretation" class="level1">
+<h1>Visualisierung und Interpretation</h1>
+<p>Um den Zusammenhang zwischen der Länge der Kelchblätter (<code>Sepal.Length</code>) und der Länge der Blütenblätter (<code>Petal.Length</code>) zu untersuchen, erstellen wir ein Streudiagramm.</p>
+<p>plot(x = iris<span class="math inline">\(Sepal.Length, y = iris\)</span>Petal.Length, pch = 19, xlab = “Sepal.Length”, ylab = “Petal.Length” )</p>
+<p>Jeder Punkt repräsentiert eine einzelne Pflanze. Die Position eines Punktes ergibt sich aus der gemessenen Kelchblattlänge auf der x-Achse und der Blütenblattlänge auf der y-Achse.</p>
+<p>Bereits anhand der Darstellung lässt sich ein positiver Zusammenhang zwischen beiden Merkmalen vermuten: Pflanzen mit längeren Kelchblättern besitzen tendenziell auch längere Blütenblätter. Gleichzeitig fällt auf, dass sich eine Gruppe von Pflanzen mit deutlich kürzeren Blütenblättern klar von den übrigen Beobachtungen abhebt.</p>
 </section>
 
 </main>
